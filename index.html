@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funky Catálogo – niveles .fml</title>
+<meta name="claude:search" content="Catálogo web libre para subir y descargar niveles de Funky Maker en formato .fml. Menú con Catálogo, Ajustes y Subir, buscador, páginas de 10 niveles, categorías original y porteado, y control +18. Estilo amarillo y marrón.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e9c04d;--gold2:#d6a62c;--paper:#efdc8f;--ink:#1d1a12;--brown:#5b4a24;--dark:#2b2514;--purple:#7b2a73;--red:#b3402f;--chip:#9b8038}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font-family:"Oswald","Bebas Neue",Impact,"Arial Narrow",sans-serif;color:var(--ink);
+background:linear-gradient(158deg,#352e1b 0 12%,transparent 12%),linear-gradient(158deg,transparent 0 33%,rgba(255,238,150,.55) 33% 58%,transparent 58%),var(--gold);background-attachment:fixed}
+.wrap{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 14px 32px}
+.bebas{font-family:"Bebas Neue",Impact,sans-serif}
+.logo{font-family:"Bebas Neue",Impact,sans-serif;font-size:clamp(56px,18vw,96px);line-height:.86;margin:22px 0 6px 4px;color:#f3c63c;-webkit-text-stroke:3px var(--dark);paint-order:stroke fill;text-shadow:4px 5px 0 var(--dark);transform:rotate(-4deg);transform-origin:left}
+.logo span{display:block;color:#4aa3e8;font-size:.78em;margin-left:14px}
+.tagline{margin:18px 0 22px 6px;color:var(--dark);font-size:16px;letter-spacing:.5px}
+.mbtn{position:relative;display:block;width:80%;margin:14px 0 0 -14px;padding:20px 24px 16px 40px;color:#a8a39a;text-decoration:none;font:34px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:1px;
+background:linear-gradient(115deg,#1b1914 0 calc(100% - 40px),var(--purple) calc(100% - 40px) calc(100% - 28px),#1b1914 calc(100% - 28px));clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%);transition:filter .15s}
+.mbtn.sel{background:linear-gradient(90deg,#f2e100,#8a2d6d);color:#fff}
+.note{margin:26px 4px 0;padding:10px 12px;background:rgba(43,37,20,.88);color:#f5e7a8;border-radius:8px;font-size:14px;line-height:1.35}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.sq{flex:none;width:48px;height:48px;border:0;border-radius:6px;background:var(--gold2);color:#fff;display:grid;place-items:center;box-shadow:0 3px 0 #7a5d12;cursor:pointer;text-decoration:none}
+.search,select.search{flex:1;min-width:0;height:48px;border-radius:14px;border:0;padding:0 14px;background:#f3e8b0;font:500 20px "Oswald",sans-serif;color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14);outline:none}
+.search::placeholder{color:#5b4a24}
+.filters{display:flex;justify-content:flex-end;margin:-2px 0 12px}
+.filters select{flex:none;width:170px;height:38px;background:var(--gold2);color:#fff;font-size:17px;box-shadow:0 3px 0 #7a5d12}
+.card{display:grid;grid-template-columns:56px 1fr 50px;gap:10px;align-items:center;background:var(--paper);border-radius:10px;padding:10px;margin:0 0 12px;box-shadow:0 3px 0 #a98a34,inset 0 0 0 2px rgba(255,255,255,.35)}
+.av{width:56px;height:56px;border-radius:8px;display:grid;place-items:center;font:34px "Bebas Neue",sans-serif;color:#fff;border:3px solid #cfa84a}
+.mid{min-width:0}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.t{margin:0;font:700 22px/1.05 "Oswald",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.date{flex:none;font-size:14px;color:#5b4a24}
+.by{font-size:14px;color:#6b5a2a;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.tag{background:var(--chip);color:#fff6d3;font-size:14px;padding:1px 9px;border-radius:5px}
+.tag.adult{background:var(--red)}
+.rep{margin-left:auto;border:0;background:none;color:#7a6830;font:500 13px "Oswald",sans-serif;text-decoration:underline;cursor:pointer;padding:2px}
+.dl{width:48px;height:48px;border:0;border-radius:8px;background:var(--gold2);color:#fff;display:grid;place-items:center;box-shadow:0 3px 0 #8f6d13;cursor:pointer}
+.dl:active,.sq:active,.btn:active,.pg:active{transform:translateY(2px);box-shadow:none}
+.empty{padding:30px 10px;text-align:center;font-size:20px;color:var(--dark)}
+.pager{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px}
+.pg{min-width:42px;height:42px;border:0;border-radius:6px;background:var(--brown);color:#fff;font:700 18px "Oswald",sans-serif;cursor:pointer;display:grid;place-items:center}
+.pg.on{background:var(--gold2);color:var(--dark)}
+.pg.ar{width:54px;height:54px;background:var(--gold2);color:var(--dark)}
+.pg:disabled{opacity:.4;cursor:default}
+.panel{background:var(--paper);border-radius:12px;padding:16px;box-shadow:0 3px 0 #a98a34}
+h2.sec{margin:6px 0 12px;font:34px "Bebas Neue",sans-serif;color:var(--dark);letter-spacing:1px}
+label.f{display:block;margin:14px 0 6px;font-weight:700;font-size:15px;letter-spacing:.5px;text-transform:uppercase;color:var(--brown)}
+.panel .search{width:100%;display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:18px}
+.sw{appearance:none;-webkit-appearance:none;flex:none;width:56px;height:30px;border-radius:15px;background:#8f7c45;position:relative;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw:checked{background:var(--purple)}.sw:checked::after{transform:translateX(26px)}
+.chips{display:flex;gap:8px}
+.chip{flex:1}.chip input{position:absolute;opacity:0}
+.chip span{display:block;text-align:center;padding:11px 6px;border-radius:8px;background:#1b1914;color:#a8a39a;font:26px/1 "Bebas Neue",sans-serif;cursor:pointer}
+.chip input:checked+span{background:linear-gradient(90deg,#f2e100,#8a2d6d);color:#fff}
+.drop{display:block;margin-top:6px;padding:22px 12px;border:3px dashed #a98a34;border-radius:10px;text-align:center;font-size:18px;color:var(--brown);cursor:pointer;word-break:break-all}
+.btn{display:block;width:100%;margin-top:18px;padding:14px;border:0;border-radius:8px;background:linear-gradient(90deg,#f2e100,#8a2d6d);color:#fff;font:32px/1 "Bebas Neue",sans-serif;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 0 #4d1744}
+.btn.ghost{background:#1b1914;color:#a8a39a;box-shadow:0 4px 0 #000}
+.btn:disabled{opacity:.6}
+.prog{height:12px;border-radius:6px;background:#c9b265;margin-top:14px;overflow:hidden}
+.prog div{height:100%;width:0;background:var(--purple);transition:width .2s}
+#modal{position:fixed;inset:0;background:rgba(20,16,8,.72);display:grid;place-items:center;padding:20px;z-index:20}
+.box{width:100%;max-width:380px;background:var(--paper);border-radius:12px;padding:18px;box-shadow:0 5px 0 #a98a34}
+.box h2{margin:0 0 6px;font:38px "Bebas Neue",sans-serif;color:var(--red)}
+.box p{margin:6px 0;font-size:17px}.box .q{font:700 38px "Oswald",sans-serif;text-align:center;margin:14px 0}
+.box .row{margin-top:6px}.box .row .btn{margin-top:12px;font-size:26px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);max-width:90%;padding:12px 18px;border-radius:10px;background:var(--dark);color:#f5e7a8;font-size:17px;opacity:0;pointer-events:none;transition:.25s;z-index:30;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="view" id="v-menu" hidden>
+  <div class="logo">FUNKY<span>CATÁLOGO</span></div>
+  <div class="tagline">Niveles .fml hechos por la comunidad. Gratis y libres.</div>
+  <a class="mbtn sel" href="#catalogo">CATÁLOGO</a>
+  <a class="mbtn" href="#ajustes">AJUSTES</a>
+  <a class="mbtn" href="#subir">SUBIR</a>
+  <div class="note" id="demo-note" hidden>Modo local: los niveles se guardan solo en este navegador. Para publicar para todos, pega tu <b>firebaseConfig</b> en <b>FB_CONFIG</b> (o la dirección de tu servidor en <b>API_URL</b>).</div>
+</section>
+
+<section class="view" id="v-catalogo" hidden>
+  <div class="bar">
+    <a class="sq" href="#menu" aria-label="Inicio" data-i="home"></a>
+    <input class="search" id="q" type="search" placeholder="Buscar..." autocomplete="off">
+  </div>
+  <div class="filters"><select class="search" id="cat" aria-label="Categoría"><option value="">Etiquetas: todas</option><option value="original">Original</option><option value="porteado">Porteado</option></select></div>
+  <div id="list"></div>
+  <div class="pager" id="pager"></div>
+</section>
+
+<section class="view" id="v-ajustes" hidden>
+  <div class="bar"><a class="sq" href="#menu" aria-label="Inicio" data-i="home"></a><h2 class="sec" style="margin:0">AJUSTES</h2></div>
+  <div class="panel">
+    <label class="f" for="s-user">Tu nombre de usuario</label>
+    <input class="search" id="s-user" maxlength="30" placeholder="Ej: LeitoFNF63">
+    <label class="row">Subir como incógnito por defecto <input class="sw" type="checkbox" id="s-inc"></label>
+    <label class="row">Mostrar niveles +18 <input class="sw" type="checkbox" id="s-adult"></label>
+    <label class="f" for="s-per">Niveles por página</label>
+    <select class="search" id="s-per"><option>5</option><option>10</option><option>20</option></select>
+    <button class="btn ghost" id="s-reset" type="button">RESTABLECER</button>
+  </div>
+</section>
+
+<section class="view" id="v-subir" hidden>
+  <div class="bar"><a class="sq" href="#menu" aria-label="Inicio" data-i="home"></a><h2 class="sec" style="margin:0">SUBIR NIVEL</h2></div>
+  <form class="panel" id="f-up" novalidate>
+    <label class="f" for="u-title">Nombre del nivel</label>
+    <input class="search" id="u-title" maxlength="60" placeholder="Ej: Boing mod">
+    <label class="f">Categoría</label>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="cat" value="original" checked><span>ORIGINAL</span></label>
+      <label class="chip"><input type="radio" name="cat" value="porteado"><span>PORTEADO</span></label>
+    </div>
+    <label class="f">Archivo (.fml)</label>
+    <label class="drop"><input type="file" id="u-file" accept=".fml" hidden><span id="fname"></span></label>
+    <label class="row">Subir como incógnito <input class="sw" type="checkbox" id="u-inc"></label>
+    <input class="search" id="u-user" maxlength="30" placeholder="Tu nombre de usuario" style="margin-top:10px">
+    <label class="row">Para adultos (+18) <input class="sw" type="checkbox" id="u-adult"></label>
+    <div class="prog" id="prog" hidden><div id="bar"></div></div>
+    <button class="btn" id="btn-up" type="submit">SUBIR</button>
+  </form>
+</section>
+
+</div>
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+
+<script>
+const API_URL = "";   // Ej: "https://api.tu-dominio.com". Vacío = modo local (solo este navegador)
+// Datos de tu proyecto de Firebase (la apiKey de una app web es pública; la seguridad está en las reglas).
+const FB_CONFIG = {
+  apiKey: "AIzaSyDumx79Jg52eShQMrNSwVFCMoGA-8KP1Pk",
+  authDomain: "funky-maker-web.firebaseapp.com",
+  databaseURL: "https://funky-maker-web-default-rtdb.firebaseio.com",
+  projectId: "funky-maker-web",
+  appId: "1:734237792101:web:109bbe1de1aae224bb338c"
+};
+const MAX_MB = FB_CONFIG.apiKey ? 60 : 300;   // con Firebase: debe coincidir con el límite de las reglas
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const I = {
+  home: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M11 3h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 19h14v2H5z"/></svg>',
+  l: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M15 4v16L5 12z"/></svg>',
+  r: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M9 4v16l10-8z"/></svg>'
+};
+document.querySelectorAll("[data-i]").forEach(e => e.innerHTML = I[e.dataset.i]);
+
+/* ---------- Ajustes (se guardan en el navegador) ---------- */
+const DEF = { username: "", incognito: true, showAdult: true, perPage: 10 };
+let S = { ...DEF };
+try { S = { ...DEF, ...JSON.parse(localStorage.getItem("fmcat") || "{}") }; } catch (e) {}
+const saveS = () => { try { localStorage.setItem("fmcat", JSON.stringify(S)); } catch (e) {} };
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2800); }
+const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+const fmtDate = s => new Date(s * 1000).toLocaleDateString("es", { day: "2-digit", month: "short", year: "numeric" });
+const hue = s => ([...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7) >>> 0) % 360;
+const safeName = t => (t.replace(/[^\w\- ]/g, "").trim() || "nivel");
+
+/* ---------- Almacenamiento local (modo demostración) ---------- */
+const idb = () => new Promise((ok, no) => {
+  const r = indexedDB.open("fmcat", 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore("levels", { keyPath: "id" }); r.result.createObjectStore("files"); };
+  r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+});
+const tx = (db, stores, mode, fn) => new Promise((ok, no) => {
+  const t = db.transaction(stores, mode); const res = fn(t);
+  t.oncomplete = () => ok(res && res.result); t.onerror = () => no(t.error);
+});
+const Local = {
+  async list({ page, per, q, cat, adult }) {
+    const db = await idb(); q = q.toLowerCase();
+    let all = await tx(db, "levels", "readonly", t => t.objectStore("levels").getAll());
+    all = all.filter(l => (!q || l.title.toLowerCase().includes(q) || l.author.toLowerCase().includes(q)) && (!cat || l.category === cat) && (adult || !l.is_adult))
+             .sort((a, b) => b.created_at - a.created_at);
+    return { total: all.length, items: all.slice((page - 1) * per, page * per) };
+  },
+  async upload(m, file, onp) {
+    const db = await idb(); const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    await tx(db, ["levels", "files"], "readwrite", t => {
+      t.objectStore("levels").put({ id, ...m, size_bytes: file.size, created_at: Math.floor(Date.now() / 1000) });
+      t.objectStore("files").put(file, id);
+    });
+    onp(1);
+  },
+  async download(l) {
+    const db = await idb();
+    const f = await tx(db, "files", "readonly", t => t.objectStore("files").get(l.id));
+    const a = el("a"); a.href = URL.createObjectURL(f); a.download = safeName(l.title) + ".fml"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  },
+  async report() { toast("Reporte enviado (modo local)."); }
+};
+
+/* ---------- Servidor real ---------- */
+const Remote = {
+  async list({ page, per, q, cat, adult }) {
+    const p = new URLSearchParams({ page, per_page: per, q, category: cat, adult: adult ? 1 : 0 });
+    const r = await fetch(API_URL + "/levels?" + p); if (!r.ok) throw 0; return r.json();
+  },
+  upload(m, file, onp) {
+    return new Promise((ok, no) => {
+      const f = new FormData();
+      f.append("title", m.title); f.append("author", m.author); f.append("category", m.category);
+      f.append("is_adult", m.is_adult ? "true" : "false"); f.append("level", file);
+      const x = new XMLHttpRequest(); x.open("POST", API_URL + "/levels");
+      x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total);
+      x.onload = () => x.status === 201 ? ok() : no(x.status); x.onerror = () => no(0); x.send(f);
+    });
+  },
+  async download(l, token) {
+    const a = el("a"); a.href = API_URL + "/levels/" + l.id + "/download" + (token ? "?token=" + encodeURIComponent(token) : ""); a.click();
+  },
+  async report(l) { await fetch(API_URL + "/levels/" + l.id + "/report", { method: "POST" }); toast("Gracias, lo revisaremos."); }
+};
+/* ---------- Firebase Realtime Database (plan gratis: archivos en trozos) ---------- */
+const CH = 700 * 1024;  // bytes por trozo
+let _fb;
+const fb = () => _fb || (_fb = (async () => {
+  const V = "https://www.gstatic.com/firebasejs/10.14.1/";
+  const A = await import(V + "firebase-app.js"), D = await import(V + "firebase-database.js");
+  return { ...D, db: D.getDatabase(A.initializeApp(FB_CONFIG)) };
+})());
+const b64 = u => { let t = ""; for (let i = 0; i < u.length; i += 32768) t += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(t); };
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const Fire = {
+  async list({ page, per, q, cat, adult }) {
+    const f = await fb(); const snap = await f.get(f.ref(f.db, "levels")); q = q.toLowerCase();
+    let all = Object.entries(snap.val() || {}).map(([id, l]) => ({ id, ...l, author: l.author || "", size_bytes: l.size, created_at: Math.floor(l.created_at / 1000) }));
+    all = all.filter(l => (!q || l.title.toLowerCase().includes(q) || l.author.toLowerCase().includes(q)) && (!cat || l.category === cat) && (adult || !l.is_adult))
+             .sort((a, b) => b.created_at - a.created_at);
+    return { total: all.length, items: all.slice((page - 1) * per, page * per) };
+  },
+  async upload(m, file, onp) {
+    const f = await fb(), id = rid(), buf = new Uint8Array(await file.arrayBuffer()), n = Math.ceil(buf.length / CH);
+    let done = 0;
+    for (let i = 0; i < n; i += 5) {  // 5 trozos a la vez para que sea más rápido
+      await Promise.all(Array.from({ length: Math.min(5, n - i) }, (_, k) =>
+        f.set(f.ref(f.db, "files/" + id + "/" + (i + k)), b64(buf.subarray((i + k) * CH, (i + k + 1) * CH))).then(() => onp(++done / (n + 1)))));
+    }
+    await f.set(f.ref(f.db, "levels/" + id), { title: m.title, author: m.author, category: m.category, is_adult: m.is_adult, size: file.size, chunks: n, created_at: f.serverTimestamp() });
+    onp(1);
+  },
+  async download(l) {
+    const f = await fb(), parts = []; toast("Preparando descarga...");
+    for (let i = 0; i < l.chunks; i += 6) {
+      const got = await Promise.all(Array.from({ length: Math.min(6, l.chunks - i) }, (_, k) => f.get(f.ref(f.db, "files/" + l.id + "/" + (i + k)))));
+      got.forEach(s => parts.push(Uint8Array.from(atob(s.val()), c => c.charCodeAt(0))));
+    }
+    const a = el("a"); a.href = URL.createObjectURL(new Blob(parts)); a.download = safeName(l.title) + ".fml"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  },
+  async report(l) { const f = await fb(); await f.set(f.ref(f.db, "reports/" + l.id + "/" + rid()), true); toast("Gracias, lo revisaremos."); }
+};
+
+const FB_READY = !!(FB_CONFIG.apiKey && FB_CONFIG.databaseURL);
+const B = FB_READY ? Fire : (API_URL ? Remote : Local);
+if (B === Local) $("#demo-note").hidden = false;
+
+/* ---------- Control +18 (multiplicación de dos cifras, un intento) ---------- */
+function gate() {
+  return new Promise(async res => {
+    let ch;
+    try {
+      if (API_URL) ch = await (await fetch(API_URL + "/gate/challenge", { method: "POST" })).json();
+      else { const a = 11 + Math.floor(Math.random() * 89), b = 11 + Math.floor(Math.random() * 89); ch = { question: a + " × " + b + " = ?", answer: a * b }; }
+    } catch (e) { toast("Sin conexión con el servidor."); return res(null); }
+    const m = $("#modal"), box = el("div", "box"), row = el("div", "row");
+    const inp = el("input", "search"); inp.type = "number"; inp.inputMode = "numeric"; inp.placeholder = "Tu respuesta";
+    const ok = el("button", "btn", "CONFIRMAR"), no = el("button", "btn ghost", "CANCELAR");
+    ok.type = no.type = "button"; row.append(no, ok);
+    box.append(el("h2", null, "NIVEL +18"), el("p", null, "Este nivel es para adultos. Resuelve para continuar:"), el("p", "q", ch.question), inp, row);
+    m.replaceChildren(box); m.hidden = false; inp.focus();
+    const done = v => { m.hidden = true; m.replaceChildren(); res(v); };
+    no.onclick = () => done(null);
+    ok.onclick = async () => {
+      const n = parseInt(inp.value, 10); if (isNaN(n)) return;
+      let t = null;
+      if (API_URL) { try { const r = await fetch(API_URL + "/gate/answer", { method: "POST", body: new URLSearchParams({ challenge_id: ch.challenge_id, answer: n }) }); if (r.ok) t = (await r.json()).adult_token; } catch (e) {} }
+      else if (n === ch.answer) t = "ok";
+      if (!t) toast("Este nivel no es para vos bro");
+      done(t);
+    };
+  });
+}
+
+/* ---------- Catálogo ---------- */
+let st = { page: 1, q: "", cat: "", total: 0 };
+async function loadCatalog() {
+  const box = $("#list"); box.replaceChildren(el("div", "empty", "Cargando..."));
+  try {
+    const r = await B.list({ page: st.page, per: S.perPage, q: st.q, cat: st.cat, adult: S.showAdult });
+    st.total = r.total; renderList(r.items); renderPager();
+  } catch (e) { box.replaceChildren(el("div", "empty", "No se pudo conectar con el servidor.")); $("#pager").replaceChildren(); }
+}
+function renderList(items) {
+  const box = $("#list");
+  if (!items.length) { box.replaceChildren(el("div", "empty", st.q || st.cat ? "No encontramos niveles así." : "Aún no hay niveles. ¡Sube el primero!")); return; }
+  box.replaceChildren(...items.map(card));
+}
+function card(l) {
+  const c = el("article", "card");
+  const av = el("div", "av", (l.title.trim()[0] || "?").toUpperCase()); av.style.background = "hsl(" + hue(l.id) + " 45% 38%)";
+  const mid = el("div", "mid"), top = el("div", "top");
+  top.append(el("h3", "t", l.title), el("span", "date", fmtDate(l.created_at)));
+  const tags = el("div", "tags");
+  tags.append(el("span", "tag", l.category === "porteado" ? "Porteado" : "Original"));
+  if (l.is_adult) tags.append(el("span", "tag adult", "+18"));
+  tags.append(el("span", "tag", fmtSize(l.size_bytes)));
+  const rep = el("button", "rep", "Reportar"); rep.type = "button"; rep.onclick = () => B.report(l).catch(() => toast("No se pudo reportar.")); tags.append(rep);
+  mid.append(top, el("div", "by", "By: " + (l.author || "Incógnito")), tags);
+  const dl = el("button", "dl"); dl.type = "button"; dl.innerHTML = I.dl; dl.setAttribute("aria-label", "Descargar " + l.title);
+  dl.onclick = () => download(l);
+  c.append(av, mid, dl); return c;
+}
+async function download(l) {
+  try {
+    let token = "";
+    if (l.is_adult) { token = await gate(); if (!token) return; }
+    await B.download(l, token); toast("Descargando " + l.title + ".fml");
+  } catch (e) { toast("No se pudo descargar el nivel."); }
+}
+function renderPager() {
+  const pages = Math.max(1, Math.ceil(st.total / S.perPage)), p = $("#pager"); p.replaceChildren();
+  const go = n => { st.page = n; loadCatalog(); window.scrollTo(0, 0); };
+  const mk = (html, n, cls, dis) => { const b = el("button", "pg " + (cls || "")); b.type = "button"; b.innerHTML = html; b.disabled = !!dis; b.onclick = () => go(n); return b; };
+  p.append(mk(I.l, st.page - 1, "ar", st.page <= 1));
+  const start = Math.max(1, Math.min(st.page - 2, pages - 4)), end = Math.min(pages, start + 4);
+  for (let i = start; i <= end; i++) p.append(mk(String(i), i, i === st.page ? "on" : ""));
+  p.append(mk(I.r, st.page + 1, "ar", st.page >= pages));
+}
+let qt; $("#q").addEventListener("input", e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value.trim(); st.page = 1; loadCatalog(); }, 300); });
+$("#cat").addEventListener("change", e => { st.cat = e.target.value; st.page = 1; loadCatalog(); });
+
+/* ---------- Ajustes ---------- */
+function initSet() { $("#s-user").value = S.username; $("#s-inc").checked = S.incognito; $("#s-adult").checked = S.showAdult; $("#s-per").value = String(S.perPage); }
+[["s-user", e => S.username = e.target.value.trim().slice(0, 30)], ["s-inc", e => S.incognito = e.target.checked],
+ ["s-adult", e => S.showAdult = e.target.checked], ["s-per", e => S.perPage = +e.target.value]]
+  .forEach(([id, fn]) => $("#" + id).addEventListener("change", e => { fn(e); saveS(); toast("Guardado"); }));
+$("#s-reset").onclick = () => { S = { ...DEF }; saveS(); initSet(); toast("Ajustes restablecidos"); };
+
+/* ---------- Subir ---------- */
+const FN0 = "Toca para elegir tu archivo .fml";
+function initUp() {
+  $("#u-title").value = ""; $("#u-file").value = ""; $("#fname").textContent = FN0;
+  $("#u-inc").checked = S.incognito; $("#u-user").value = S.username; $("#u-user").disabled = S.incognito;
+  $("#u-adult").checked = false; $("#prog").hidden = true; $("#bar").style.width = "0";
+}
+$("#u-inc").onchange = e => $("#u-user").disabled = e.target.checked;
+$("#u-file").onchange = e => { const f = e.target.files[0]; $("#fname").textContent = f ? f.name + " · " + fmtSize(f.size) : FN0; };
+$("#f-up").onsubmit = async e => {
+  e.preventDefault();
+  const f = $("#u-file").files[0], title = $("#u-title").value.trim();
+  if (!title) return toast("Ponle un nombre al nivel.");
+  if (!f) return toast("Elige un archivo .fml");
+  if (!/\.fml$/i.test(f.name)) return toast("Solo se permiten archivos .fml");
+  if (f.size > MAX_MB * 1048576) return toast("El máximo es " + MAX_MB + " MB.");
+  const inc = $("#u-inc").checked;
+  const m = { title, author: inc ? "" : $("#u-user").value.trim(), category: $("input[name=cat]:checked").value, is_adult: $("#u-adult").checked };
+  const btn = $("#btn-up"); btn.disabled = true; $("#prog").hidden = false;
+  try {
+    await B.upload(m, f, p => $("#bar").style.width = Math.round(p * 100) + "%");
+    toast("¡Nivel publicado!"); st = { page: 1, q: "", cat: "", total: 0 }; $("#q").value = ""; $("#cat").value = ""; location.hash = "#catalogo";
+  } catch (err) { toast("No se pudo subir el nivel."); }
+  btn.disabled = false;
+};
+
+/* ---------- Menú y rutas ---------- */
+document.querySelectorAll(".mbtn").forEach(b => { const s = () => document.querySelectorAll(".mbtn").forEach(x => x.classList.toggle("sel", x === b)); b.addEventListener("pointerenter", s); b.addEventListener("focus", s); });
+function route() {
+  const h = (location.hash || "#menu").slice(1), v = ["menu", "catalogo", "ajustes", "subir"].includes(h) ? h : "menu";
+  document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + v);
+  if (v === "catalogo") loadCatalog(); if (v === "ajustes") initSet(); if (v === "subir") initUp();
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>
